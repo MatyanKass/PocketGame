@@ -1,0 +1,8 @@
+build/
+shots/
+*.jks
+*.keystore
+android/.gradle/
+android/app/build/
+android/app/.cxx/
+android/local.properties
