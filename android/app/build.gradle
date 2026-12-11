@@ -21,9 +21,10 @@ android {
     // and an update can't be installed over the old version (and uninstalling deletes the saves).
     // The key comes from env vars (GitHub secrets, see README). Without them -> debug key (local builds).
     def ks = System.getenv("PG_KEYSTORE")
+    def hasKey = ks != null && new File(ks).exists()
     signingConfigs {
         release {
-            if (ks != null && new File(ks).exists()) {
+            if (hasKey) {
                 storeFile file(ks)
                 storePassword System.getenv("PG_KEYSTORE_PASSWORD")
                 keyAlias System.getenv("PG_KEY_ALIAS")
@@ -34,7 +35,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig (ks != null && new File(ks).exists()) ? signingConfigs.release : signingConfigs.debug
+            signingConfig(hasKey ? signingConfigs.release : signingConfigs.debug)
         }
     }
     externalNativeBuild {
